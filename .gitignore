@@ -1,0 +1,17 @@
+# Transient runtime state
+.state/
+logs/
+
+# Python bytecode and caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Temporary and editor files
+*.tmp
+*.swp
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
