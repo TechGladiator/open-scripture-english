@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "task": "T-189",
+  "order": 57,
+  "id": "philemon",
+  "name": "Philemon",
+  "slug": "57-philemon",
+  "testament": "NT",
+  "language": "Koine Greek",
+  "book_verified": true,
+  "chapter_count": 1,
+  "verse_count": 25,
+  "verified_chapters": 1,
+  "verified_verses": 25,
+  "updated_at": "2026-12-29T00:35:52Z",
+  "chapters": [
+    {
+      "chapter": 1,
+      "verse_count": 25,
+      "verified": true,
+      "translator_model": "opencode/deepseek-v4.1-flash-free",
+      "auditor_model": "openrouter/openrouter/free",
+      "verified_at": "2026-12-29T00:35:52Z",
+      "markdown": "1.md",
+      "verses": [
+        {
+          "verse": 1,
+          "text": "Paul, a prisoner of Christ Jesus, and Timothy the brother, to Philemon the beloved and our fellow worker,"
+        },
+        {
+          "verse": 2,
+          "text": "and to Apphia the beloved, and to Archippus our fellow soldier, and to the church in your house:"
+        },
+        {
+          "verse": 3,
+          "text": "Grace to you and peace from God our Father and the Lord Jesus Christ."
+        },
+        {
+          "verse": 4,
+          "text": "I thank my God, always making mention of you in my prayers,"
+        },
+        {
+          "verse": 5,
+          "text": "hearing of your love and the faith that you have toward the Lord Jesus and toward all the saints,"
+        },
+        {
+          "verse": 6,
+          "text": "so that the fellowship of your faith may become effective in the knowledge of every good thing that is in us for Christ Jesus."
+        },
+        {
+          "verse": 7,
+          "text": "For we have great joy and comfort in your love, because the hearts of the saints have been refreshed through you, brother."
+        },
+        {
+          "verse": 8,
+          "text": "Therefore, though I have much boldness in Christ to command you what is fitting,"
+        },
+        {
+          "verse": 9,
+          "text": "yet for love's sake I rather appeal to you, being such a one as Paul, an old man, and now also a prisoner of Jesus Christ."
+        },
+        {
+          "verse": 10,
+          "text": "I appeal to you for my child, whom I begot in my bonds, Onesimus,"
+        },
+        {
+          "verse": 11,
+          "text": "who formerly was useless to you, but now is useful to you and to me, whom I have sent back."
+        },
+        {
+          "verse": 12,
+          "text": "But you, receive him, that is, my own heart,"
+        },
+        {
+          "verse": 13,
+          "text": "whom I wished to keep with myself, so that he might minister to me on your behalf in the bonds of the gospel;"
+        },
+        {
+          "verse": 14,
+          "text": "but without your consent I wished to do nothing, so that your good might not be as by necessity, but of free will."
+        },
+        {
+          "verse": 15,
+          "text": "For perhaps he was separated for a while for this reason, that you might receive him forever,"
+        },
+        {
+          "verse": 16,
+          "text": "no longer as a slave, but more than a slave, a beloved brother, especially to me, but how much more to you, both in the flesh and in the Lord."
+        },
+        {
+          "verse": 17,
+          "text": "If therefore you count me a partner, receive him as myself."
+        },
+        {
+          "verse": 18,
+          "text": "But if he has wronged you in anything or owes anything, charge this to me."
+        },
+        {
+          "verse": 19,
+          "text": "I, Paul, have written it with my own hand, I will repay it; not to say to you that you also owe your own self to me."
+        },
+        {
+          "verse": 20,
+          "text": "Yes, brother, may I be benefited by you in the Lord; refresh my heart in the Lord."
+        },
+        {
+          "verse": 21,
+          "text": "Having confidence in your obedience, I have written to you, knowing that you will do even beyond what I say."
+        },
+        {
+          "verse": 22,
+          "text": "But at the same time also prepare a guest room for me, for I hope that through your prayers I will be granted to you."
+        },
+        {
+          "verse": 23,
+          "text": "Epaphras, my fellow prisoner in Christ Jesus, greets you,"
+        },
+        {
+          "verse": 24,
+          "text": "Mark, Aristarchus, Demas, and Luke, my fellow workers."
+        },
+        {
+          "verse": 25,
+          "text": "The grace of our Lord Jesus Christ be with your spirit. Amen."
+        }
+      ]
+    }
+  ]
+}
