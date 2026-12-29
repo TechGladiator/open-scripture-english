@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "task": "T-189",
+  "order": 64,
+  "id": "3-john",
+  "name": "3 John",
+  "slug": "64-3-john",
+  "testament": "NT",
+  "language": "Koine Greek",
+  "book_verified": true,
+  "chapter_count": 1,
+  "verse_count": 14,
+  "verified_chapters": 1,
+  "verified_verses": 14,
+  "updated_at": "2026-12-29T00:34:51Z",
+  "chapters": [
+    {
+      "chapter": 1,
+      "verse_count": 14,
+      "verified": true,
+      "translator_model": "opencode/deepseek-v4.1-flash-free",
+      "auditor_model": "openrouter/openrouter/free",
+      "verified_at": "2026-12-29T00:34:51Z",
+      "markdown": "1.md",
+      "verses": [
+        {
+          "verse": 1,
+          "text": "The Elder, to the beloved Gaius, whom I love in truth."
+        },
+        {
+          "verse": 2,
+          "text": "Beloved, I pray concerning all things that you may prosper and be in good health, just as your soul prospers."
+        },
+        {
+          "verse": 3,
+          "text": "For I rejoiced greatly when brethren came and testified to your truth, even as you walk in the truth."
+        },
+        {
+          "verse": 4,
+          "text": "I have no greater joy than this, to hear that my children walk in the truth."
+        },
+        {
+          "verse": 5,
+          "text": "Beloved, you act faithfully in whatever you do for the brethren and for strangers,"
+        },
+        {
+          "verse": 6,
+          "text": "who have borne witness of your love before the church; whom you will do well to send forward worthily of God."
+        },
+        {
+          "verse": 7,
+          "text": "For they went forth for the sake of the Name, taking nothing from the Gentiles."
+        },
+        {
+          "verse": 8,
+          "text": "We therefore ought to receive such, that we may become fellow workers for the truth."
+        },
+        {
+          "verse": 9,
+          "text": "I wrote to the church, but Diotrephes, who loves to have the preeminence among them, does not receive us."
+        },
+        {
+          "verse": 10,
+          "text": "Therefore, if I come, I will bring to remembrance his deeds which he does, prating against us with malicious words; and not content with these, neither does he himself receive the brethren, and he forbids those who wish to do so, and casts them out of the church."
+        },
+        {
+          "verse": 11,
+          "text": "Beloved, do not imitate what is evil, but what is good. He who does good is of God; he who does evil has not seen God."
+        },
+        {
+          "verse": 12,
+          "text": "Demetrius has received testimony from all, and from the truth itself; and we also bear witness, and you know that our testimony is true."
+        },
+        {
+          "verse": 13,
+          "text": "I had many things to write, but I do not wish to write to you with ink and pen;"
+        },
+        {
+          "verse": 14,
+          "text": "but I hope to see you shortly, and we shall speak face to face. Peace to you. The friends greet you. Greet the friends by name."
+        }
+      ]
+    }
+  ]
+}
