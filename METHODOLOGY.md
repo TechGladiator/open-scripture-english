@@ -89,11 +89,57 @@ alignments in `special_alignments`.
 Zero non-public-domain contamination is a hard requirement: the CC BY 4.0
 `morphhb` annotations are stripped, not merely omitted from prompts; no CC
 BY-SA, NC, ND, proprietary, or modern copyrighted translation text is used as
-a source, reference, prompt exemplar, or audit target; no Scrivener or Textus
+a source, reference, prompt exemplar, or audit target (the one
+exception is the locally consulted Septuagint described in Section 2.6, which
+is a secondary witness only, is never sent to the translator, and is not
+redistributed); no Scrivener or Textus
 Receptus material is admitted beyond the four listed verses. The final source
 is built deterministically from the pinned inputs and verified against the
 verse target: all 31,102 KJV verses must resolve to non-empty source text,
 with no duplicate keys and no extra verses.
+
+### 2.6 Secondary Old Testament reference: the Septuagint (Swete)
+
+The Hebrew Masoretic text (Westminster Leningrad Codex) remains the **only
+primary source** for the Old Testament. The Septuagint (LXX), the ancient Greek
+translation of the Hebrew scriptures, may be consulted only as a **secondary
+witness**. It was itself translated from older Hebrew sources, and it was a
+reference used by the New Testament authors.
+
+The LXX is consulted for two limited purposes:
+
+- to help clarify rare words or difficult passages in the Hebrew;
+- to note where the New Testament quotes the LXX rather than the Hebrew.
+
+The translation follows the Hebrew. It never takes LXX additions or omissions
+into the English text, and it never follows an LXX reading against the Hebrew
+in the translated text. Where the LXX differs, the difference may be noted, but
+the English follows the Hebrew.
+
+**Edition and credit.** The LXX text consulted is *The Old Testament in Greek
+according to the Septuagint*, edited by Henry Barclay Swete (Cambridge,
+1887-1894). The printed edition is in the public domain. The digital text is
+the digitization by the Open Greek and Latin Project in First1KGreek, as
+prepared in the repository `nathans/lxx-swete`.
+
+**License and redistribution.** The digitized Greek text and its annotations in
+`nathans/lxx-swete` are licensed **CC BY-SA 4.0**. That license is not
+compatible with this repository's CC0 1.0 Universal dedication, so the LXX
+digital text is consulted locally only and is **not redistributed** in this
+repository. No LXX text is committed here. The local copy is kept outside the
+repository, by convention at `/workspace/reference/lxx-swete/` (data files in
+its `data/` directory).
+
+**Lookup helper.** `scripts/lxx_lookup.py` is a small read-only helper. It
+prints the Swete Greek for an Old Testament book slug and chapter, with an
+optional verse, using this project's KJV versification. It maps to Swete's
+numbering where the two differ, for example the LXX Psalm numbering, the
+different order of Jeremiah 25-51, Esdras B for Ezra and Nehemiah, and
+1-4 Kingdoms for 1-2 Samuel and 1-2 Kings. It reports a clear message instead
+of text where a mapping is not reliable. The helper contains no LXX text and
+reads only the local data directory. `scripts/lxx_lookup.py --list-books` lists
+the supported books, and `--self-test` checks the mapping. Ecclesiastes is not
+included in that digitization and cannot be looked up.
 
 ## 3. Source acquisition, checksums, and normalization
 
