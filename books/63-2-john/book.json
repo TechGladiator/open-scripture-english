@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "task": "T-189",
+  "order": 63,
+  "id": "2-john",
+  "name": "2 John",
+  "slug": "63-2-john",
+  "testament": "NT",
+  "language": "Koine Greek",
+  "book_verified": true,
+  "chapter_count": 1,
+  "verse_count": 13,
+  "verified_chapters": 1,
+  "verified_verses": 13,
+  "updated_at": "2026-12-29T00:34:50Z",
+  "chapters": [
+    {
+      "chapter": 1,
+      "verse_count": 13,
+      "verified": true,
+      "translator_model": "opencode/deepseek-v4.1-flash-free",
+      "auditor_model": "openrouter/openrouter/free",
+      "verified_at": "2026-12-29T00:34:50Z",
+      "markdown": "1.md",
+      "verses": [
+        {
+          "verse": 1,
+          "text": "The elder, to the elect lady and her children, whom I love in truth, and not I alone, but also all those who have known the truth,"
+        },
+        {
+          "verse": 2,
+          "text": "because of the truth that abides in us and will be with us forever;"
+        },
+        {
+          "verse": 3,
+          "text": "Grace, mercy, and peace will be with us from God the Father and from the Lord Jesus Christ, the Son of the Father, in truth and love."
+        },
+        {
+          "verse": 4,
+          "text": "I rejoiced greatly that I have found some of your children walking in truth, just as we received a commandment from the Father."
+        },
+        {
+          "verse": 5,
+          "text": "And now I ask you, lady, not as though I were writing to you a new commandment, but the one that we have had from the beginning, that we love one another."
+        },
+        {
+          "verse": 6,
+          "text": "And this is love, that we walk according to his commandments. This is the commandment, just as you heard from the beginning, that you should walk in it."
+        },
+        {
+          "verse": 7,
+          "text": "For many deceivers have entered into the world, those who do not confess Jesus Christ as coming in the flesh. This is the deceiver and the antichrist."
+        },
+        {
+          "verse": 8,
+          "text": "Watch yourselves, so that we do not lose what we have worked for, but that we may receive a full reward."
+        },
+        {
+          "verse": 9,
+          "text": "Everyone who transgresses and does not abide in the teaching of Christ does not have God. The one who abides in the teaching of Christ has both the Father and the Son."
+        },
+        {
+          "verse": 10,
+          "text": "If anyone comes to you and does not bring this teaching, do not receive him into your house, and do not greet him;"
+        },
+        {
+          "verse": 11,
+          "text": "for the one who greets him shares in his evil works."
+        },
+        {
+          "verse": 12,
+          "text": "Having many things to write to you, I did not wish to write with paper and ink, but I hope to come to you and speak face to face, so that our joy may be made full."
+        },
+        {
+          "verse": 13,
+          "text": "The children of your elect sister greet you. Amen."
+        }
+      ]
+    }
+  ]
+}
