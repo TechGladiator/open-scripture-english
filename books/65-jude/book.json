@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "task": "T-189",
+  "order": 65,
+  "id": "jude",
+  "name": "Jude",
+  "slug": "65-jude",
+  "testament": "NT",
+  "language": "Koine Greek",
+  "book_verified": true,
+  "chapter_count": 1,
+  "verse_count": 25,
+  "verified_chapters": 1,
+  "verified_verses": 25,
+  "updated_at": "2026-12-29T00:40:48Z",
+  "chapters": [
+    {
+      "chapter": 1,
+      "verse_count": 25,
+      "verified": true,
+      "translator_model": "opencode/deepseek-v4.1-flash-free",
+      "auditor_model": "Editor",
+      "verified_at": "2026-12-30T15:28:12Z",
+      "markdown": "1.md",
+      "verses": [
+        {
+          "verse": 1,
+          "text": "Jude, a servant of Jesus Christ and brother of James, to those who are sanctified in God the Father and preserved in Jesus Christ, called:"
+        },
+        {
+          "verse": 2,
+          "text": "Mercy to you and peace and love be multiplied."
+        },
+        {
+          "verse": 3,
+          "text": "Beloved, while I was giving all diligence to write to you concerning our common salvation, I found it necessary to write to you, exhorting you to contend earnestly for the faith once for all delivered to the saints."
+        },
+        {
+          "verse": 4,
+          "text": "For certain men have crept in unnoticed, who long ago were marked out for this condemnation, ungodly men, turning the grace of our God into licentiousness, and denying the only Sovereign God and our Lord Jesus Christ."
+        },
+        {
+          "verse": 5,
+          "text": "But I want to remind you, though you once knew this, that the Lord, having saved a people out of the land of Egypt, afterward destroyed those who did not believe."
+        },
+        {
+          "verse": 6,
+          "text": "And the angels who did not keep their own principality, but left their own dwelling place, He has kept in everlasting bonds under darkness for the judgment of the great day."
+        },
+        {
+          "verse": 7,
+          "text": "As Sodom and Gomorrah, and the cities around them, in the same manner as these, having given themselves over to sexual immorality and gone after other flesh, are set forth as an example, undergoing the penalty of eternal fire."
+        },
+        {
+          "verse": 8,
+          "text": "Yet in the same way these dreamers also defile the flesh, reject authority, and blaspheme the glorious ones."
+        },
+        {
+          "verse": 9,
+          "text": "But Michael the archangel, when contending with the devil he disputed about the body of Moses, did not dare to bring a reviling judgment, but said, May the Lord rebuke you."
+        },
+        {
+          "verse": 10,
+          "text": "But these speak evil of whatever they do not know; and whatever they know naturally, as irrational animals, in these things they corrupt themselves."
+        },
+        {
+          "verse": 11,
+          "text": "Woe to them! For they have gone in the way of Cain, have rushed greedily into the error of Balaam for the sake of reward, and perished in the rebellion of Korah."
+        },
+        {
+          "verse": 12,
+          "text": "These are spots in your love feasts, feasting together, feeding themselves without fear; clouds without water, carried along by winds; autumn trees without fruit, twice dead, uprooted;"
+        },
+        {
+          "verse": 13,
+          "text": "wild waves of the sea, foaming up their own shameful deeds; wandering stars, for whom the gloom of darkness has been reserved forever."
+        },
+        {
+          "verse": 14,
+          "text": "And Enoch, the seventh from Adam, also prophesied to these, saying, Behold, the Lord came with ten thousands of His holy ones,"
+        },
+        {
+          "verse": 15,
+          "text": "to execute judgment against all, and to convict all the ungodly among them of all their ungodly deeds which they have committed in an ungodly way, and of all the harsh things which ungodly sinners have spoken against Him."
+        },
+        {
+          "verse": 16,
+          "text": "These are murmurers, complainers, walking according to their own lusts; and their mouth speaks great swelling words, flattering people for the sake of gain."
+        },
+        {
+          "verse": 17,
+          "text": "But you, beloved, remember the words which were spoken before by the apostles of our Lord Jesus Christ;"
+        },
+        {
+          "verse": 18,
+          "text": "that they told you that in the last time there will be mockers, walking according to their own ungodly lusts."
+        },
+        {
+          "verse": 19,
+          "text": "These are those who cause divisions, sensual, not having the Spirit."
+        },
+        {
+          "verse": 20,
+          "text": "But you, beloved, building yourselves up in your most holy faith, praying in the Holy Spirit,"
+        },
+        {
+          "verse": 21,
+          "text": "keep yourselves in the love of God, awaiting the mercy of our Lord Jesus Christ unto eternal life."
+        },
+        {
+          "verse": 22,
+          "text": "And on some indeed have compassion, making a distinction;"
+        },
+        {
+          "verse": 23,
+          "text": "but others save with fear, snatching them out of the fire, hating even the garment defiled by the flesh."
+        },
+        {
+          "verse": 24,
+          "text": "Now to Him who is able to keep them from stumbling, and to set them blameless before His glory with exceeding joy,"
+        },
+        {
+          "verse": 25,
+          "text": "to the only wise God our Savior, be glory and majesty, dominion and power, both now and unto all the ages. Amen."
+        }
+      ]
+    }
+  ]
+}
