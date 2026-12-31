@@ -3,6 +3,7 @@
 
 Usage:
     python3 scripts/validate.py [--root DIR] [--allow-incomplete] [--json] [--quiet]
+    python3 scripts/validate.py --book 01-genesis --chapter 29
 
 The default mode is strict: exit status 0 only when every canonical
 book/chapter/verse, source provenance file, progress record and audit state is
@@ -118,6 +119,9 @@ EXPECTED_NT_VERSES = 7957
 
 EXPECTED_TRANSLATOR = "opencode/deepseek-v4.1-flash-free"
 EXPECTED_AUDITOR = "openrouter/openrouter/free"
+# Original pipeline models, historical auditor models, and Grok Bot roles.
+ALLOWED_TRANSLATORS = frozenset({EXPECTED_TRANSLATOR, "Writer"})
+ALLOWED_AUDITORS = frozenset({EXPECTED_AUDITOR, "opencode/nemotron-3.5-super-vl-free", "Editor"})
 
 # Special KJV verses that are absent from some original-language manuscripts
 # and must be supplied from documented supplemental references.
@@ -886,6 +890,7 @@ def validate_state(
     source_index: dict[tuple[str, int], list[int]],
     book_chapter_data: dict[tuple[str, int], dict],
     actual_books: dict[str, dict],
+    only: tuple[str, int] | None = None,
 ) -> None:
     trans_root = root / ".state" / "translations"
     audit_root = root / ".state" / "audits"
@@ -906,12 +911,19 @@ def validate_state(
         for slug_dir in sorted(base.iterdir()):
             if not slug_dir.is_dir():
                 continue
+            if only is not None and slug_dir.name != only[0]:
+                continue
             if slug_dir.name not in BOOK_BY_SLUG:
                 rep.err("state_unknown_book", str(slug_dir.relative_to(root)), "state directory for unknown book slug")
                 continue
             canon = BOOK_BY_SLUG[slug_dir.name]
             for f in sorted(slug_dir.glob("*.json")):
                 stem = f.stem
+                # Partial audits and other side files are not chapter audits.
+                if label == "audit" and not stem.isdigit():
+                    continue
+                if only is not None:
+                    continue
                 if not stem.isdigit() or not (1 <= int(stem) <= canon[4]):
                     rep.err(
                         "state_unknown_chapter",
@@ -922,7 +934,11 @@ def validate_state(
     missing_trans: list[str] = []
     missing_audit: list[str] = []
     for order, slug, name, testament, cch, cverses in CANONICAL_BOOKS:
+        if only is not None and slug != only[0]:
+            continue
         for ch in range(1, cch + 1):
+            if only is not None and ch != only[1]:
+                continue
             tpath = trans_root / slug / f"{ch}.json"
             apath = audit_root / slug / f"{ch}.json"
             bdata = book_chapter_data.get((slug, ch))
@@ -1096,17 +1112,17 @@ def validate_state(
                                 )
                         tmodel = aobj.get("translator_model")
                         amodel = aobj.get("auditor_model")
-                        if tmodel is not None and tmodel != EXPECTED_TRANSLATOR:
+                        if tmodel is not None and (not isinstance(tmodel, str) or tmodel not in ALLOWED_TRANSLATORS):
                             rep.err(
                                 "state_audit_translator_model",
                                 str(apath.relative_to(root)),
-                                f"translator_model {tmodel!r} != required {EXPECTED_TRANSLATOR!r}",
+                                f"translator_model {tmodel!r} is not one of {sorted(ALLOWED_TRANSLATORS)!r}",
                             )
-                        if amodel is not None and amodel != EXPECTED_AUDITOR:
+                        if amodel is not None and (not isinstance(amodel, str) or amodel not in ALLOWED_AUDITORS):
                             rep.err(
                                 "state_audit_auditor_model",
                                 str(apath.relative_to(root)),
-                                f"auditor_model {amodel!r} != required {EXPECTED_AUDITOR!r}",
+                                f"auditor_model {amodel!r} is not one of {sorted(ALLOWED_AUDITORS)!r}",
                             )
                         if isinstance(tmodel, str) and isinstance(amodel, str) and tmodel == amodel:
                             rep.err(
@@ -1348,6 +1364,7 @@ def validate_book(
     source_index: dict[tuple[str, int], list[int]],
     book_chapter_data: dict[tuple[str, int], dict],
     actual_books: dict[str, dict],
+    only_chapter: int | None = None,
 ) -> None:
     order, slug, name, testament, cch, cverses = canon
     bdir = root / "books" / slug
@@ -1468,6 +1485,8 @@ def validate_book(
             rep.err("chapter_number", f"{rel}#chapters[{pos - 1}]", f"invalid/missing chapter number {che.get('chapter')!r}")
             continue
         ch = ch_num
+        if only_chapter is not None and ch != only_chapter:
+            continue
         cpath = f"books/{slug}/{ch}.md"
         erel = f"books/{slug}/book.json#{ch}"
         if ch in seen_ch:
@@ -1479,7 +1498,7 @@ def validate_book(
             rep.err("chapter_out_of_range", erel, f"chapter {ch} outside canonical 1..{cch}")
         if strict:
             # Strict final requires all canonical chapters 1..cch in order.
-            if ch != pos:
+            if only_chapter is None and ch != pos:
                 rep.err("chapter_sequence", erel, f"chapter at position {pos} is numbered {ch} (must be contiguous 1..n)")
         else:
             # In allow-incomplete mode pipeline may have a partial, sorted list
@@ -1513,12 +1532,12 @@ def validate_book(
                 if not is_nonempty_str(che.get(mf)):
                     rep.err("chapter_model_missing", erel, f"verified chapter requires non-empty {mf}")
                 else:
-                    expected_model = EXPECTED_TRANSLATOR if mf == "translator_model" else EXPECTED_AUDITOR
-                    if che[mf] != expected_model:
+                    allowed_models = ALLOWED_TRANSLATORS if mf == "translator_model" else ALLOWED_AUDITORS
+                    if che[mf] not in allowed_models:
                         rep.err(
                             "chapter_model_value",
                             erel,
-                            f"{mf}={che[mf]!r} != required {expected_model!r}",
+                            f"{mf}={che[mf]!r} is not one of {sorted(allowed_models)!r}",
                         )
             if is_nonempty_str(che.get("translator_model")) and che.get("translator_model") == che.get("auditor_model"):
                 rep.err("chapter_models_same", erel, "translator_model and auditor_model must differ")
@@ -1632,6 +1651,23 @@ def validate_book(
             strict,
             verified,
         )
+
+    if only_chapter is not None:
+        if only_chapter not in seen_ch:
+            rep.err("chapter_missing", rel, f"selected chapter {only_chapter} is missing from book.json")
+            md = bdir / f"{only_chapter}.md"
+            # Still check any markdown that Writer saved.
+            if md.is_file():
+                validate_markdown(md, slug, name, only_chapter, None, rep, True, False)
+        actual["verified_chapters"] = verified_chapters_actual
+        actual["verified_verses"] = verified_verses_actual
+        actual["chapters_present"] = chapters_present
+        actual["verses_present"] = verses_present
+        rep.stats["chapters_present"] += chapters_present
+        rep.stats["verses_present"] += verses_present
+        rep.stats["chapters_verified"] += verified_chapters_actual
+        rep.stats["verses_verified"] += verified_verses_actual
+        return
 
     # Book-level structural expectations.
     if len(chapters) != cch:
@@ -1797,11 +1833,14 @@ def validate_progress(
                     ("auditor", EXPECTED_AUDITOR),
                     ("auditor_model", EXPECTED_AUDITOR),
                 ):
-                    if key in models and models[key] != expected:
+                    allowed_models = ALLOWED_TRANSLATORS if key.startswith("translator") else ALLOWED_AUDITORS
+                    if key in models and (
+                        not isinstance(models[key], str) or models[key] not in allowed_models
+                    ):
                         rep.err(
                             "progress_models_final",
                             "progress.json",
-                            f"models.{key}={models[key]!r} != required {expected!r}",
+                            f"models.{key}={models[key]!r} is not one of {sorted(allowed_models)!r}",
                         )
 
     bp = obj.get("book_progress")
@@ -1953,6 +1992,101 @@ def validate_progress(
 # ---------------------------------------------------------------------------
 # Main orchestration
 # ---------------------------------------------------------------------------
+def run_chapter_validation(root: Path, book: str, chapter: int) -> tuple[Report, dict]:
+    """Validate one chapter. Writer runs this before Editor audits the chapter."""
+    rep = Report()
+    canon = BOOK_BY_SLUG[book]
+    key = (book, chapter)
+
+    # Read the source index without rejecting this chapter for unrelated source entries.
+    source_rep = Report()
+    source_index = validate_source_text(root / "sources" / "source_text.json", root, source_rep, False)
+    if key not in source_index:
+        rep.err("source_chapter_missing", "sources/source_text.json", f"no source verses for {book} chapter {chapter}")
+        rep.errors.extend(source_rep.errors)
+
+    actual_books: dict[str, dict] = {}
+    book_chapter_data: dict[tuple[str, int], dict] = {}
+    bpath = root / "books" / book / "book.json"
+    validate_book(root, canon, rep, True, source_index, book_chapter_data, actual_books, only_chapter=chapter)
+
+    # Use non-strict state mode so an unverified chapter may wait for its first audit.
+    validate_state(root, rep, False, source_index, book_chapter_data, actual_books, only=key)
+
+    tpath = root / ".state" / "translations" / book / f"{chapter}.json"
+    apath = root / ".state" / "audits" / book / f"{chapter}.json"
+    bdata = book_chapter_data.get(key)
+
+    if not tpath.is_file():
+        if not any(e.startswith("[state_translation_missing]") for e in rep.errors):
+            rep.err("state_translation_missing", str(tpath.relative_to(root)),
+                    "selected chapter translation state is missing")
+    if bdata is None and not (root / "books" / book / f"{chapter}.md").is_file():
+        rep.err("chapter_markdown_missing", f"books/{book}/{chapter}.md",
+                f"missing markdown for {book} chapter {chapter}")
+
+    if tpath.is_file():
+        tobj = load_json(tpath, Report(), "state_translation_json")
+        if isinstance(tobj, dict):
+            for field in ("translator_model",):
+                val = tobj.get(field)
+                if val is not None and (not isinstance(val, str) or val not in ALLOWED_TRANSLATORS):
+                    rep.err("state_translation_translator_model", str(tpath.relative_to(root)),
+                            f"{field} {val!r} is not one of {sorted(ALLOWED_TRANSLATORS)!r}")
+            tmap = parse_translation_mapping(tobj.get("translation"))
+            if tmap is not None and bdata is not None and isinstance(bdata.get("verses"), dict):
+                bverses = bdata["verses"]
+                if set(bverses) != set(tmap):
+                    rep.err("state_book_verse_mismatch", str(bpath.relative_to(root)),
+                            f"chapter {chapter} verse set differs between book.json and translation state")
+                for vnum, btxt in bverses.items():
+                    ttxt = tmap.get(vnum)
+                    msg = f"[state_book_text_mismatch] {tpath.relative_to(root)}#{vnum}: final book.json verse text differs from translation state text"
+                    if isinstance(btxt, str) and isinstance(ttxt, str) and norm_ws(btxt) != norm_ws(ttxt):
+                        if msg not in rep.errors:
+                            rep.errors.append(msg)
+                            break
+
+    if bdata is not None and not bdata.get("verified"):
+        entry = bdata.get("chapter", {})
+        tm = entry.get("translator_model")
+        am = entry.get("auditor_model")
+        if is_nonempty_str(tm) and tm not in ALLOWED_TRANSLATORS:
+            rep.err("chapter_model_value", f"books/{book}/book.json#{chapter}",
+                    f"translator_model={tm!r} is not one of {sorted(ALLOWED_TRANSLATORS)!r}")
+        if is_nonempty_str(am) and am not in ALLOWED_AUDITORS:
+            rep.err("chapter_model_value", f"books/{book}/book.json#{chapter}",
+                    f"auditor_model={am!r} is not one of {sorted(ALLOWED_AUDITORS)!r}")
+        if not apath.is_file():
+            rep.warn("state_audit_pending", str(apath.relative_to(root)),
+                     "no audit yet; chapter is ready to hand to Editor if there are no errors")
+
+    stats = rep.stats
+    summary = {
+        "strict": False,
+        "allow_incomplete": True,
+        "book": book,
+        "chapter": chapter,
+        "error_count": len(rep.errors),
+        "warning_count": len(rep.warnings),
+        "chapters_total": 1,
+        "chapters_present": stats["chapters_present"],
+        "chapters_verified": stats["chapters_verified"],
+        "verses_total": len(source_index.get(key, [])),
+        "verses_present": stats["verses_present"],
+        "verses_verified": stats["verses_verified"],
+        "errors_truncated": len(rep.errors) > 100,
+        "warnings_truncated": len(rep.warnings) > 100,
+    }
+    return rep, {
+        "ok": len(rep.errors) == 0,
+        "strict": False,
+        "errors": rep.errors[:100],
+        "warnings": rep.warnings[:100],
+        "summary": summary,
+    }
+
+
 def run_validation(root: Path, allow_incomplete: bool) -> tuple[Report, dict]:
     strict = not allow_incomplete
     rep = Report()
@@ -2042,9 +2176,20 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="check existing artifacts only; report missing/pending items without failing on them",
     )
+    parser.add_argument("--book", help="check only this book (for example 01-genesis); use with --chapter")
+    parser.add_argument("--chapter", type=int, help="check only this chapter number; use with --book")
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON result")
     parser.add_argument("--quiet", action="store_true", help="suppress summary/warnings; print only errors")
     args = parser.parse_args(argv)
+
+    if (args.book is None) != (args.chapter is None):
+        parser.error("--book and --chapter must be used together")
+    if args.book is not None:
+        if args.book not in BOOK_BY_SLUG:
+            parser.error(f"unknown book {args.book!r}; use a slug such as 01-genesis")
+        max_ch = BOOK_BY_SLUG[args.book][4]
+        if not 1 <= args.chapter <= max_ch:
+            parser.error(f"chapter must be between 1 and {max_ch} for {args.book}")
 
     root = args.root.resolve()
     if not root.is_dir():
@@ -2061,13 +2206,26 @@ def main(argv: list[str] | None = None) -> int:
             print(result["errors"][0], file=sys.stderr)
         return 1
 
-    rep, result = run_validation(root, args.allow_incomplete)
+    if args.book is not None:
+        rep, result = run_chapter_validation(root, args.book, args.chapter)
+    else:
+        rep, result = run_validation(root, args.allow_incomplete)
 
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         mode = "STRICT FINAL" if result["strict"] else "ALLOW-INCOMPLETE"
-        if not args.quiet:
+        if not args.quiet and args.book is not None:
+            s = result["summary"]
+            print(f"T-189 chapter validation {args.book} {args.chapter}: {'PASS' if result['ok'] else 'FAIL'}")
+            print(
+                "Chapters: {chapters_verified}/{chapters_total} verified ({chapters_present} present)".format(**s)
+            )
+            print(
+                "Verses:   {verses_verified}/{verses_total} verified ({verses_present} present)".format(**s)
+            )
+            print(f"Errors: {s['error_count']} | Warnings: {s['warning_count']}")
+        elif not args.quiet:
             s = result["summary"]
             print(f"T-189 validation ({mode}): {'PASS' if result['ok'] else 'FAIL'}")
             print(
